@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rra_ebm_license_user,rra.ebm.license.user,model_rra_ebm_license,group_rra_ebm_user,1,0,0,0
+access_rra_ebm_license_manager,rra.ebm.license.manager,model_rra_ebm_license,group_rra_ebm_manager,1,1,0,0
+access_rra_ebm_license_admin,rra.ebm.license.admin,model_rra_ebm_license,group_rra_ebm_admin,1,1,1,1
+access_rra_vsdc_device_user,rra.vsdc.device.user,model_rra_vsdc_device,group_rra_ebm_user,1,0,0,0
+access_rra_vsdc_device_manager,rra.vsdc.device.manager,model_rra_vsdc_device,group_rra_ebm_manager,1,1,1,0
+access_rra_vsdc_device_admin,rra.vsdc.device.admin,model_rra_vsdc_device,group_rra_ebm_admin,1,1,1,1
+access_rra_retry_queue_user,rra.retry.queue.user,model_rra_retry_queue,group_rra_ebm_user,1,0,0,0
+access_rra_retry_queue_manager,rra.retry.queue.manager,model_rra_retry_queue,group_rra_ebm_manager,1,1,0,0
+access_rra_retry_queue_admin,rra.retry.queue.admin,model_rra_retry_queue,group_rra_ebm_admin,1,1,1,1
+access_rra_audit_log_user,rra.ebm.audit.log.user,model_rra_ebm_audit_log,group_rra_ebm_user,1,0,0,0
+access_rra_audit_log_manager,rra.ebm.audit.log.manager,model_rra_ebm_audit_log,group_rra_ebm_manager,1,0,0,0
+access_rra_audit_log_admin,rra.ebm.audit.log.admin,model_rra_ebm_audit_log,group_rra_ebm_admin,1,1,1,1

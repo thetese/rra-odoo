@@ -1,0 +1,10 @@
+{
+  "name": "typescript",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "sandpack": "1.0.0",
+    "smooshpack": "0.0.53",
+    "uuid": "^13.0.0"
+  }
+}

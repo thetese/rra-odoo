@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_rra_license_tree" model="ir.ui.view">
+            <field name="name">rra.ebm.license.tree</field>
+            <field name="model">rra.ebm.license</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='active'" decoration-danger="state=='invalid'" decoration-muted="state=='expired'">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="tin"/>
+                    <field name="edition"/>
+                    <field name="max_pos_devices"/>
+                    <field name="maintenance_expiry"/>
+                    <field name="is_maintenance_active" invisible="1"/>
+                    <field name="is_valid"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_rra_license_form" model="ir.ui.view">
+            <field name="name">rra.ebm.license.form</field>
+            <field name="model">rra.ebm.license</field>
+            <field name="arch" type="xml">
+                <form string="RRA EBM License">
+                    <header>
+                        <button name="action_validate" string="Validate License" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_activate" string="Activate" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_validate" icon="fa-check-circle">
+                                <field name="is_valid" widget="boolean"/>
+                                <span>Valid</span>
+                            </button>
+                        </div>
+                        <div class="alert alert-warning" role="alert" invisible="is_maintenance_active or state != 'active'">
+                            <strong>Maintenance Expired!</strong> Your license will continue to work, but updates and support are disabled. Please renew your maintenance.
+                        </div>
+                        <div class="alert alert-danger" role="alert" invisible="is_valid or state == 'draft'">
+                            <strong>License Invalid!</strong> <field name="validation_message" readonly="1"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id" options="{'no_create': True}"/>
+                                <field name="tin"/>
+                                <field name="database_uuid" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="edition" readonly="1"/>
+                                <field name="max_pos_devices" readonly="1"/>
+                                <field name="maintenance_expiry" readonly="1"/>
+                                <field name="is_maintenance_active" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="license_key" widget="text"/>
+                        </group>
+                        <group string="Legal Notice" invisible="state == 'draft'">
+                            <div class="alert alert-info" role="alert">
+                                <h4>Important Legal Information</h4>
+                                <ul>
+                                    <li>This module is NOT an EBM device</li>
+                                    <li>It integrates with RRA-approved VSDC devices</li>
+                                    <li>You must possess valid VSDC devices and RRA authorization</li>
+                                    <li>No SaaS dependency - works entirely on-premises</li>
+                                    <li>No shared TINs or centralized RRA access</li>
+                                </ul>
+                            </div>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_rra_license" model="ir.actions.act_window">
+            <field name="name">Licenses</field>
+            <field name="res_model">rra.ebm.license</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Upload your RRA EBM license
+                </p>
+                <p>
+                    Contact your license provider to obtain a valid license key for your company.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

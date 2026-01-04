@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_retry_queue_tree" model="ir.ui.view">
+            <field name="name">rra.retry.queue.tree</field>
+            <field name="model">rra.retry.queue</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='success'" decoration-danger="state=='failed'" decoration-warning="state=='processing'">
+                    <field name="invoice_id"/>
+                    <field name="vsdc_device_id"/>
+                    <field name="state" widget="badge"/>
+                    <field name="attempt_count"/>
+                    <field name="max_attempts"/>
+                    <field name="next_retry"/>
+                    <field name="last_attempt"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_retry_queue_form" model="ir.ui.view">
+            <field name="name">rra.retry.queue.form</field>
+            <field name="model">rra.retry.queue</field>
+            <field name="arch" type="xml">
+                <form string="Retry Queue Item">
+                    <header>
+                        <button name="action_retry_now" string="Retry Now" type="object" class="oe_highlight" invisible="state not in ('pending', 'failed')"/>
+                        <button name="action_cancel" string="Cancel" type="object" invisible="state in ('success', 'failed')"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="invoice_id"/>
+                                <field name="vsdc_device_id"/>
+                                <field name="attempt_count"/>
+                                <field name="max_attempts"/>
+                            </group>
+                            <group>
+                                <field name="next_retry"/>
+                                <field name="last_attempt"/>
+                                <field name="success_date" invisible="not success_date"/>
+                            </group>
+                        </group>
+                        <group string="Error Message" invisible="not error_message">
+                            <field name="error_message" widget="text" readonly="1"/>
+                        </group>
+                        <group string="Payload" invisible="not payload">
+                            <field name="payload" widget="text" readonly="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_retry_queue" model="ir.actions.act_window">
+            <field name="name">Retry Queue</field>
+            <field name="res_model">rra.retry.queue</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('state', 'in', ['pending', 'processing', 'failed'])]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No pending retries
+                </p>
+                <p>
+                    Failed VSDC transmissions will appear here for automatic retry.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

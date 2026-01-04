@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_account_move_form_inherit_rra" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.rra</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_send_to_vsdc" string="Send to VSDC" type="object" class="btn-primary" invisible="state != 'posted' or rra_transmission_status == 'sent'"/>
+                    <button name="action_view_rra_details" string="RRA Receipt Details" type="object" class="btn-secondary" invisible="not rra_rcpt_no"/>
+                </xpath>
+                <xpath expr="//page[@name='other_tab']" position="after">
+                    <page string="RRA EBM" name="rra_ebm" invisible="not is_ebm_required">
+                        <group>
+                            <group>
+                                <field name="is_ebm_required" invisible="1"/>
+                                <field name="rra_transmission_status" widget="badge" decoration-success="rra_transmission_status=='sent'" decoration-danger="rra_transmission_status=='failed'" decoration-warning="rra_transmission_status=='queued'"/>
+                                <field name="rra_transmission_date" readonly="1" invisible="not rra_transmission_date"/>
+                                <field name="vsdc_device_id" readonly="1" invisible="not vsdc_device_id"/>
+                            </group>
+                            <group>
+                                <field name="rra_rcpt_no" readonly="1" invisible="not rra_rcpt_no"/>
+                                <field name="rra_mrc_no" readonly="1" invisible="not rra_mrc_no"/>
+                                <field name="rra_sdc_datetime" readonly="1" invisible="not rra_sdc_datetime"/>
+                            </group>
+                        </group>
+                        <group string="Receipt Signature" invisible="not rra_rcpt_sign">
+                            <field name="rra_rcpt_sign" widget="text" readonly="1"/>
+                        </group>
+                        <group string="Internal Data" invisible="not rra_internal_data">
+                            <field name="rra_internal_data" widget="text" readonly="1"/>
+                        </group>
+                        <group string="Error Message" invisible="not rra_error_message">
+                            <field name="rra_error_message" widget="text" readonly="1"/>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

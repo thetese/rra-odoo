@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_pos_config_form_inherit_rra" model="ir.ui.view">
+            <field name="name">pos.config.form.inherit.rra</field>
+            <field name="model">pos.config</field>
+            <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='accounting']" position="after">
+                    <group string="RRA EBM Integration" name="rra_ebm">
+                        <field name="ebm_enabled"/>
+                        <field name="vsdc_device_id" invisible="not ebm_enabled" options="{'no_create': True}"/>
+                        <field name="auto_send_to_vsdc" invisible="not ebm_enabled"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

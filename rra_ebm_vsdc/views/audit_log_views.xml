@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_audit_log_tree" model="ir.ui.view">
+            <field name="name">rra.ebm.audit.log.tree</field>
+            <field name="model">rra.ebm.audit.log</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="success==True" decoration-danger="success==False" create="false" edit="false">
+                    <field name="timestamp"/>
+                    <field name="vsdc_device_id"/>
+                    <field name="endpoint"/>
+                    <field name="success" widget="boolean"/>
+                    <field name="user_id"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_audit_log_form" model="ir.ui.view">
+            <field name="name">rra.ebm.audit.log.form</field>
+            <field name="model">rra.ebm.audit.log</field>
+            <field name="arch" type="xml">
+                <form string="Audit Log" create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="timestamp"/>
+                                <field name="vsdc_device_id"/>
+                                <field name="endpoint"/>
+                                <field name="success"/>
+                            </group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="company_id"/>
+                            </group>
+                        </group>
+                        <group string="Request Payload">
+                            <field name="request_payload" widget="text"/>
+                        </group>
+                        <group string="Response Payload">
+                            <field name="response_payload" widget="text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_audit_log" model="ir.actions.act_window">
+            <field name="name">Audit Logs</field>
+            <field name="res_model">rra.ebm.audit.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No audit logs yet
+                </p>
+                <p>
+                    All VSDC API communications are logged here for compliance and debugging.
+                </p>
+            </field>
+        </record>
+
+        <record id="view_audit_log_search" model="ir.ui.view">
+            <field name="name">rra.ebm.audit.log.search</field>
+            <field name="model">rra.ebm.audit.log</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="vsdc_device_id"/>
+                    <field name="endpoint"/>
+                    <field name="user_id"/>
+                    <filter string="Success" name="success" domain="[('success', '=', True)]"/>
+                    <filter string="Failed" name="failed" domain="[('success', '=', False)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="VSDC Device" name="group_device" context="{'group_by': 'vsdc_device_id'}"/>
+                        <filter string="Endpoint" name="group_endpoint" context="{'group_by': 'endpoint'}"/>
+                        <filter string="Date" name="group_date" context="{'group_by': 'timestamp:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

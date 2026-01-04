@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>RRA EBM/VSDC Integration for Odoo 19</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+        }
+        .section {
+            background: #f8f9fa;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .feature-card h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .danger-box {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .success-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        .pricing {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>RRA EBM/VSDC Integration</h1>
+        <p>Professional Rwanda Revenue Authority Electronic Billing Machine Integration for Odoo 19</p>
+    </div>
+
+    <div class="section">
+        <h2>Overview</h2>
+        <p>
+            This commercial-grade module seamlessly integrates Odoo Accounting and Point of Sale with the Rwanda Revenue Authority (RRA)
+            Electronic Billing Machine (EBM) system through Virtual Sales Data Controller (VSDC) devices, ensuring full RRA compliance
+            for businesses operating in Rwanda.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Multi-POS Support</h3>
+            <p>Support multiple POS terminals and VSDC devices with intelligent routing and license-based limits.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Automatic Transmission</h3>
+            <p>Automatically send sales data to RRA VSDC devices on invoice posting with full audit trail.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Offline Resilience</h3>
+            <p>Built-in retry queue ensures no data loss during network or VSDC downtime with exponential backoff.</p>
+        </div>
+        <div class="feature-card">
+            <h3>RRA Compliance</h3>
+            <p>Generates RRA-compliant receipts with QR codes, signatures, and all required tax information.</p>
+        </div>
+        <div class="feature-card">
+            <h3>License Protection</h3>
+            <p>Cryptographically signed licenses prevent unauthorized use and ensure commercial viability.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Complete Audit Trail</h3>
+            <p>Full logging of all VSDC communications for compliance, debugging, and audit readiness.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Key Features</h2>
+        <ul>
+            <li><strong>Commercial Licensing System:</strong> Database-bound licenses with edition-based POS limits</li>
+            <li><strong>VSDC Device Management:</strong> Register and manage multiple VSDC devices per company</li>
+            <li><strong>POS Integration:</strong> Seamless POS to VSDC routing with license enforcement</li>
+            <li><strong>Invoice Integration:</strong> Automatic transmission of customer invoices to RRA</li>
+            <li><strong>RRA Payload Builder:</strong> Compliant payload generation matching TrnsSalesSaveWrReq format</li>
+            <li><strong>Retry Queue System:</strong> Automatic retry with exponential backoff for failed transmissions</li>
+            <li><strong>Receipt Printing:</strong> EBM-style receipts with QR codes and RRA receipt numbers</li>
+            <li><strong>Comprehensive Logging:</strong> Full audit trail of all API requests and responses</li>
+            <li><strong>Multi-Company Support:</strong> Complete isolation between companies with proper security rules</li>
+        </ul>
+    </div>
+
+    <div class="danger-box">
+        <h2>IMPORTANT LEGAL NOTICE</h2>
+        <p><strong>This module is NOT an EBM device.</strong> It is an integration layer that connects Odoo to RRA-approved VSDC devices.</p>
+        <h3>Requirements:</h3>
+        <ul>
+            <li>You must possess valid RRA-approved VSDC devices</li>
+            <li>You must have proper RRA authorization and registration</li>
+            <li>Each company must use their own TIN and VSDC devices</li>
+            <li>No device sharing between companies is permitted</li>
+        </ul>
+        <h3>Legal Safeguards:</h3>
+        <ul>
+            <li>No centralized RRA access - all connections are direct to your VSDC</li>
+            <li>No SaaS dependency - works entirely on-premises</li>
+            <li>No shared TINs or cross-company data leakage</li>
+            <li>No RRA impersonation or unauthorized access</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Edition Comparison</h2>
+        <div class="feature-grid">
+            <div class="pricing">
+                <h3>Starter Edition</h3>
+                <ul>
+                    <li>1 POS Terminal</li>
+                    <li>Unlimited VSDC Devices</li>
+                    <li>Full Compliance Features</li>
+                    <li>Retry Queue System</li>
+                    <li>Basic Support</li>
+                </ul>
+            </div>
+            <div class="pricing">
+                <h3>Standard Edition</h3>
+                <ul>
+                    <li>Configurable POS Terminals</li>
+                    <li>Unlimited VSDC Devices</li>
+                    <li>Full Compliance Features</li>
+                    <li>Retry Queue System</li>
+                    <li>Priority Support</li>
+                </ul>
+            </div>
+            <div class="pricing">
+                <h3>Enterprise Edition</h3>
+                <ul>
+                    <li>Unlimited POS Terminals</li>
+                    <li>Unlimited VSDC Devices</li>
+                    <li>Full Compliance Features</li>
+                    <li>Retry Queue System</li>
+                    <li>Premium Support</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Installation</h2>
+        <ol>
+            <li>Download the module ZIP file</li>
+            <li>Extract to your Odoo addons directory</li>
+            <li>Update the apps list in Odoo</li>
+            <li>Install the "RRA EBM/VSDC Integration" module</li>
+            <li>Upload your license key (contact sales for license)</li>
+            <li>Register your VSDC devices</li>
+            <li>Configure POS terminals with VSDC device mapping</li>
+            <li>Start selling with full RRA compliance</li>
+        </ol>
+    </div>
+
+    <div class="success-box">
+        <h2>Target Users</h2>
+        <ul>
+            <li>Retail Shops in Rwanda</li>
+            <li>Restaurants and Cafes</li>
+            <li>Pharmacies</li>
+            <li>Supermarkets</li>
+            <li>POS Vendors</li>
+            <li>Accounting Firms using Odoo</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Support</h2>
+        <p>
+            For license inquiries, technical support, or custom implementations, please contact:<br>
+            <strong>Email:</strong> support@example.com<br>
+            <strong>Phone:</strong> +250 XXX XXX XXX
+        </p>
+    </div>
+
+    <div class="warning-box">
+        <h2>Disclaimer</h2>
+        <p>
+            While this module is designed to facilitate RRA compliance, users are solely responsible for ensuring their use
+            complies with all applicable Rwanda Revenue Authority regulations and requirements. The module providers assume
+            no liability for misuse, non-compliance, or unauthorized deployment.
+        </p>
+    </div>
+</body>
+</html>

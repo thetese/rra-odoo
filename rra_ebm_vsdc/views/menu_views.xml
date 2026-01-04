@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_rra_ebm_root" name="RRA EBM" sequence="100" web_icon="rra_ebm_vsdc,static/description/icon.png"/>
+
+        <menuitem id="menu_rra_ebm_config" name="Configuration" parent="menu_rra_ebm_root" sequence="100"/>
+
+        <menuitem id="menu_rra_license" name="Licenses" parent="menu_rra_ebm_config" action="action_rra_license" sequence="10"/>
+
+        <menuitem id="menu_vsdc_device" name="VSDC Devices" parent="menu_rra_ebm_config" action="action_vsdc_device" sequence="20"/>
+
+        <menuitem id="menu_rra_ebm_operations" name="Operations" parent="menu_rra_ebm_root" sequence="200"/>
+
+        <menuitem id="menu_retry_queue" name="Retry Queue" parent="menu_rra_ebm_operations" action="action_retry_queue" sequence="10"/>
+
+        <menuitem id="menu_audit_log" name="Audit Logs" parent="menu_rra_ebm_operations" action="action_audit_log" sequence="20"/>
+    </data>
+</odoo>
